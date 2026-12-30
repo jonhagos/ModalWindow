@@ -17,14 +17,17 @@ const closeModal =function(){
 
 for ( let i = 0; i < butsOpenModal.length; i++)
 butsOpenModal[i].addEventListener('click', openModal);
- /* console.log('function clicked');
-  modal.classList.remove('hidden');
-  overlay.classList.remove('hidden');
-*/
-
+ 
 
 butCloseModal.addEventListener('click', closeModal);
 overlay.addEventListener('click', closeModal);
+
+document.addEventListener('keydown', function(e){
+  console.log(e.key);
+  if (e.key === 'Escape' && !modal.classList.contains('hidden')){
+    closeModal();
+  }
+});
 
 /*
 butCloseModal.addEventListener('click', function(){
